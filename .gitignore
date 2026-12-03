@@ -1,0 +1,8 @@
+# MATLAB files
+*.asv
+
+# TeX files
+*.aux
+*.log
+*.synctex.gz
+*.pdf
