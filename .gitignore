@@ -6,3 +6,13 @@
 *.log
 *.synctex.gz
 *.pdf
+# BibLaTeX
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+# Beamer
+*.nav
+*.out
+*.snm
+*.toc

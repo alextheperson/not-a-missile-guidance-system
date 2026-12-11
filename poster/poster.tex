@@ -1,12 +1,95 @@
-\documentclass[20pt]{extarticle}
+\documentclass{beamer}
 
-\usepackage[ansiepaper, total={30in, 42in}]{geometry}
-\usepackage{multicol}
+\usepackage{amsmath,amsthm, amssymb}
+
+\usetheme{Antibes}
+\usepackage[orientation=portrait,width=30in,height=42in,scale=2]{beamerposter}
+\setbeamertemplate{navigation symbols}{}
+\useinnertheme{tcolorbox}
+\tcbthemeset{
+	width=.98\textwidth,
+	center,
+	boxsep=15pt,
+	toptitle=12pt,
+	bottomtitle=5pt,
+	lefttitle=15pt,
+	righttitle=10pt,  
+}
+
+\title{Drone Pose Estimation With Kalman Filter - Alex Solis, Caleb Lyford, Rey Banzaert - \today}
+\author{Alex Solis, Caleb Lyford, Rey Banzaert}
+\institute{Franklin W. Olin College of Engineering}
+\date{\today}
+
+% add bibliography source, and format URLs well
+\usepackage[backend=biber,style=numeric,bibstyle=numeric,sorting=none]{biblatex}
+\usepackage{xurl}
+\addbibresource{web-resources.bib}
 
 \begin{document}
-\begin{Large}
-\begin{multicols}{3}
-\textbf{Authors} Alex Solis, Caleb Lyford, Rey Banzaert
-\end{multicols}
-\end{Large}
+\begin{frame}{\Huge Drone Positioning With Kalman Filters}
+	
+	\vfill
+	\begin{block}{\Large Abstract}
+		\begin{columns}
+			\begin{column}{0.5\linewidth}
+				\large
+				We used a Kalman filter to de-noise and process data from a 6-DOF IMU on a drone. Additionally, we used it to infer the velocity and displacement of the done, which let us visualize the flight path.
+			\end{column}
+			\begin{column}{0.12\linewidth}
+				\centering
+				Put a picture of the telemetry data
+			\end{column}
+			\begin{column}{0.06\linewidth}
+				\centering
+				$\implies$
+			\end{column}
+			\begin{column}{0.12\linewidth}
+				\centering
+				Put a picture of the drone flight path
+			\end{column}
+		\end{columns}
+	\end{block}
+	\vfill
+	\begin{columns}[T]
+		\begin{column}{0.48\linewidth}
+			\begin{block}{\large Filter Process}
+				\begin{itemize}
+					\item some items\supercite{franklin2020}
+					\item some items
+					...
+				\end{itemize}
+			\end{block}
+			\begin{block}{\large Filter Implementation}
+			\begin{itemize}
+				\item some items\supercite{becker2026}
+				\item some items
+				...
+			\end{itemize}
+			\end{block}
+		\end{column}
+		\begin{column}{0.02\linewidth}
+		\end{column}
+		\begin{column}{0.48\linewidth}
+			\begin{block}{\large Data Processing}
+				\begin{itemize}
+					\item some items and $\alpha=\gamma, \sum_{i}$\\
+					\item ...
+				\end{itemize}
+				$$\alpha=\gamma, \sum_{i}$$
+			\end{block}
+			\begin{block}{\large Flight Path}
+				\begin{itemize}
+					\item some items and $\alpha=\gamma, \sum_{i}$\\
+					\item ...
+				\end{itemize}
+				$$\alpha=\gamma, \sum_{i}$$
+			\end{block}
+		\end{column}
+	\end{columns}
+	\vfill
+	\begin{block}{\large Bibliography}
+		\printbibliography
+	\end{block}
+\end{frame}
 \end{document}
