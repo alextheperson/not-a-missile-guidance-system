@@ -45,7 +45,7 @@ end
 
 tic();
 
-time = dataTable.time(1:50000) ./ 10e6; % microseconds i think
+time = dataTable.time(1:10:end) ./ 10e6; % microseconds i think
 
 duration = length(time);
 
@@ -91,13 +91,13 @@ fprintf("\nIt took %f seconds to process %.f samples (%f samples/s)\n", timeElap
 
 figure
 hold on
-plot(time, dataTable.accSmooth_0_(1:duration), "r:", DisplayName="Measured X", LineWidth=0.5)
+% plot(time, dataTable.accSmooth_0_(1:duration), "r:", DisplayName="Measured X", LineWidth=0.5)
 plot(time, state(1,:), "r", DisplayName="Filtered X")
 
-plot(time, dataTable.accSmooth_1_(1:duration), "g:", DisplayName="Measured Y", LineWidth=0.5)
+% plot(time, dataTable.accSmooth_1_(1:duration), "g:", DisplayName="Measured Y", LineWidth=0.5)
 plot(time, state(4,:), "g", DisplayName="Filtered Y")
 
-plot(time, dataTable.accSmooth_2_(1:duration), "b:", DisplayName="Measured Z", LineWidth=0.5)
+% plot(time, dataTable.accSmooth_2_(1:duration), "b:", DisplayName="Measured Z", LineWidth=0.5)
 plot(time, state(7,:), "b", DisplayName="Filtered Z")
 legend
 xlabel("Time (Seconds?)")
