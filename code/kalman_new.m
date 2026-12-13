@@ -50,6 +50,9 @@ fprintf("Kalman Filter Initialized!\n")
 fprintf("Filtering\n")
 fprintf("Progress: 000.0%%\n")
 
+rawDataIntegrated = cumtrapz((time - time(1)),measurements,2);
+rawDataIntegratedx2 = cumtrapz((time - time(1)),rawDataIntegrated,2);
+
 % Calculate measurement covariance using no more than this many previous samples
 rollingCovarianceWidth = 10000;
 
@@ -90,6 +93,22 @@ figure
 scatter3(cumsum(filtered(3,:)), cumsum(filtered(6,:)), cumsum(filtered(9,:)))
 hold on
 plot3(cumsum(filtered(3,:)), cumsum(filtered(6,:)), cumsum(filtered(9,:)))
+xlabel("Distance (m)")
+ylabel("Distance (m)")
+zlabel("Distance (m)")
+
+figure
+scatter3(filtered(3,:), filtered(6,:), filtered(9,:))
+hold on
+plot3(filtered(3,:), filtered(6,:), filtered(9,:))
+xlabel("Distance (m)")
+ylabel("Distance (m)")
+zlabel("Distance (m)")
+
+figure
+scatter3(rawDataIntegratedx2(1,:), rawDataIntegratedx2(2,:), rawDataIntegratedx2(3,:))
+hold on
+plot3(rawDataIntegratedx2(1,:), rawDataIntegratedx2(2,:), rawDataIntegratedx2(3,:))
 xlabel("Distance (m)")
 ylabel("Distance (m)")
 zlabel("Distance (m)")
