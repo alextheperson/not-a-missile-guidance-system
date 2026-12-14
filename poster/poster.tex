@@ -1,6 +1,6 @@
 \documentclass{beamer}
 
-\usepackage{amsmath,amsthm, amssymb}
+\usepackage{amsmath, amsthm, amssymb}
 
 \usetheme{Antibes}
 \usepackage[orientation=portrait,width=30in,height=42in,scale=2]{beamerposter}
@@ -26,6 +26,12 @@
 \usepackage{xurl}
 \addbibresource{web-resources.bib}
 
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows, arrows.meta, calc}
+
+\usepackage{graphicx}
+\graphicspath{ {figures/} }
+
 \begin{document}
 \begin{frame}{\Huge Drone Positioning With Kalman Filters}
 	
@@ -36,28 +42,39 @@
 				\large
 				We used a Kalman filter to de-noise and process data from a 6-DOF IMU on a drone. Additionally, we used it to infer the velocity and displacement of the done, which let us visualize the flight path.
 			\end{column}
-			\begin{column}{0.12\linewidth}
-				\centering
-				Put a picture of the telemetry data
-			\end{column}
-			\begin{column}{0.06\linewidth}
-				\centering
-				$\implies$
-			\end{column}
-			\begin{column}{0.12\linewidth}
-				\centering
-				Put a picture of the drone flight path
+			\begin{column}{0.3\linewidth}
+				\tikzstyle{block} = [rectangle, draw, text width=4in, text centered, rounded corners, minimum height=1in]
+				\begin{tikzpicture}[node distance=2in]
+					\node (n1) at (0,0) [block]  {Raw Telemetry};
+					\node (n2) [block, right of=n1, xshift=3in] {Filter Gyro};
+					\node (n3) [block, below of=n2] {Integrate Gyro};
+					\node (n4) [block, below of=n1] {Rotate Accel};
+					\node (n5) [block, below of=n4] {Filter Accel};
+					\node (n6) [block, below of=n5] {Display Flight};
+					% Connectors
+					\draw [arrows=-{Stealth[scale=3]}, thick] (n1) -- (n2);
+					\draw [arrows=-{Stealth[scale=3]}, thick]  (n2) -- (n3);
+					\draw [arrows=-{Stealth[scale=3]}, thick]  (n3) -- (n4);
+					\draw [arrows=-{Stealth[scale=3]}, thick]  (n4) -- (n5);
+					\draw [arrows=-{Stealth[scale=3]}, thick]  (n5) -- (n6);
+					\draw [arrows=-{Stealth[scale=3]}, thick]  (n1) -- (n4);
+					
+					\draw ($(current bounding box.south east)+(0.25in,-0.25in)$) rectangle ($(current bounding box.north west)+(-0.25in,0.25in)$);
+				\end{tikzpicture}
 			\end{column}
 		\end{columns}
 	\end{block}
+	\begin{block}{\large Figures}
+		\includegraphics[height=8in]{./telemetry-output.png}
+	\end{block}
 	\vfill
 	\begin{columns}[T]
-		\begin{column}{0.48\linewidth}
+		\begin{column}{0.58\linewidth}
 			\begin{block}{\large Filter Process}
 				\begin{itemize}
-					\item A Kalman Filter is a linear algebra concept that uses state estimation to filter unwanted, noisy data into something usable. \supercite{Pei2019}
-					\item Kalman Filters take multiple estimates of a state, weighs how much it trusts each estimate, and produces a refined estimate as a result. \supercite{Pei2019}
-					\item Our Kalman Filter uses a stochastic, linear set of equations to model and estimate the state of the drone. These models may also be nonlinear if required. \supercite{Welch2000}
+					\item Kalman Filters can both to filter noisy data and infer new data that isn't measured \supercite{Pei2019}.
+					\item Kalman Filters takes a measurement and it's own state estimate. Using their covariance matrices, it decides how to combine them to minimize uncertainty \supercite{Pei2019}.
+					\item Our Kalman Filter uses a set of linear equations to model and estimate the state of the drone in the future. More complex versions of Kalman filters allow for nonlinear equations \supercite{Welch2000}.
 				\end{itemize}
 			\end{block}
 			\begin{block}{\large Filter Implementation}
@@ -70,20 +87,9 @@
 		\end{column}
 		\begin{column}{0.02\linewidth}
 		\end{column}
-		\begin{column}{0.48\linewidth}
+		\begin{column}{0.38\linewidth}
 			\begin{block}{\large Data Processing}
-				\begin{itemize}
-					\item some items and $\alpha=\gamma, \sum_{i}$\\
-					\item ...
-				\end{itemize}
-				$$\alpha=\gamma, \sum_{i}$$
-			\end{block}
-			\begin{block}{\large Flight Path}
-				\begin{itemize}
-					\item some items and $\alpha=\gamma, \sum_{i}$\\
-					\item ...
-				\end{itemize}
-				$$\alpha=\gamma, \sum_{i}$$
+				
 			\end{block}
 		\end{column}
 	\end{columns}
