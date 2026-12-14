@@ -20,7 +20,6 @@ measurements(2, :) = measurements(2, :) - 0.01;
 measurements = 9.80665 * measurements;
 % remove gravity
 measurements(3, :) = measurements(3, :) - 9.80665;
-% measurements(3, :) = measurements(3, :) - mean(measurements(3, :));
 
 fprintf("Data Loaded\n")
 
@@ -85,13 +84,13 @@ fprintf("\nIt took %f seconds to process %.f samples (%f samples/s)\n", timeElap
 % Display the results
 figure
 hold on
-plot(time, measurements(1, 1:duration), "r:", Color=[0.3 0 0], DisplayName="Measured X", LineWidth=0.5)
+plot(time, measurements(1, 1:duration), "r:", Color=[1 0.6 0.6], DisplayName="Measured X", LineWidth=0.5)
 plot(time, filtered(1,:), "r", DisplayName="Filtered X")
 % 
-plot(time, measurements(2, 1:duration), "g:", Color=[0 0.3 0], DisplayName="Measured Y", LineWidth=0.5)
+plot(time, measurements(2, 1:duration), "g:", Color=[0.6 1 0.6], DisplayName="Measured Y", LineWidth=0.5)
 plot(time, filtered(4,:), "g", DisplayName="Filtered Y")
 
-plot(time, measurements(3, 1:duration), "b:", Color=[0 0 0.3] ,DisplayName="Measured Z", LineWidth=0.5)
+plot(time, measurements(3, 1:duration), "b:", Color=[0.6 0.6 1] ,DisplayName="Measured Z", LineWidth=0.5)
 plot(time, filtered(7,:), "b", DisplayName="Filtered Z")
 
 legend
@@ -105,6 +104,7 @@ plot3(filtered(3,:), filtered(6,:), filtered(9,:))
 xlabel("X Distance (m)")
 ylabel("Y Distance (m)")
 zlabel("Z Distance (m)")
+axis equal
 
 figure
 scatter3(rawDataIntegratedx2(1,:), rawDataIntegratedx2(2,:), rawDataIntegratedx2(3,:))
