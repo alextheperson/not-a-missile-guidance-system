@@ -3,7 +3,7 @@
 \usepackage{amsmath, amsthm, amssymb}
 
 \usetheme{Antibes}
-\usepackage[orientation=portrait,width=30in,height=42in,scale=2]{beamerposter}
+\usepackage[orientation=portrait,width=30.1875in,height=42in,scale=1.9]{beamerposter}
 \setbeamertemplate{navigation symbols}{}
 \useinnertheme{tcolorbox}
 \tcbthemeset{
@@ -32,15 +32,15 @@
 \usepackage{graphicx}
 \graphicspath{ {figures/} }
 
+\usepackage{ragged2e}
+
 \begin{document}
 \begin{frame}{\Huge Drone Positioning With Kalman Filters}
-	
-	\vfill
 	\begin{block}{\Large Abstract}
 		\begin{columns}
 			\begin{column}{0.5\linewidth}
-				\large
-				We used a Kalman filter to de-noise and process data from a 6-DOF IMU on a drone. Additionally, we used it to infer the velocity and displacement of the done, which let us visualize the flight path.
+				\large\justifying
+				We used a Kalman filter and quaternions to de-noise and process data from a 6-DOF IMU on a drone. Additionally, we used it to infer the velocity and displacement of the done, which let us visualize the flight path.
 			\end{column}
 			\begin{column}{0.3\linewidth}
 				\tikzstyle{block} = [rectangle, draw, text width=4in, text centered, rounded corners, minimum height=1in]
@@ -64,32 +64,47 @@
 			\end{column}
 		\end{columns}
 	\end{block}
+	\vfill
 	\begin{block}{\large Figures}
-		\includegraphics[height=8in]{./telemetry-output.png}
+		\includegraphics[height=8.1875in]{./telemetry-output.png}
+		\includegraphics[height=8.1875in]{./initial-accel-filtering.png}
 	\end{block}
 	\vfill
 	\begin{columns}[T]
-		\begin{column}{0.58\linewidth}
+		\begin{column}{0.49\linewidth}
 			\begin{block}{\large Filter Process}
 				\begin{itemize}
+					\justifying
 					\item Kalman Filters can both to filter noisy data and infer new data that isn't measured \supercite{Pei2019}.
-					\item Kalman Filters takes a measurement and it's own state estimate. Using their covariance matrices, it decides how to combine them to minimize uncertainty \supercite{Pei2019}.
+					\item Kalman Filters take a measurement and it's own state estimate. Using their covariance matrices, it decides how to combine them to minimize uncertainty \supercite{Pei2019}.
 					\item Our Kalman Filter uses a set of linear equations to model and estimate the state of the drone in the future. More complex versions of Kalman filters allow for nonlinear equations \supercite{Welch2000}.
 				\end{itemize}
 			\end{block}
-			\begin{block}{\large Filter Implementation}
-			\begin{itemize}
-				\item some items\supercite{becker2026}
-				\item some items
-				...
-			\end{itemize}
+			\begin{block}{\large Filter Equations}
+				\begin{align*}
+					K &= P_pH^T(HP_pH^T + R)^{-1} &\text{Kalman Gain Calculation}\\
+					\vec{x} &= \vec{x_p} + K(\vec{z} - H\vec{x}) &\text{Next State Calculation}\\
+					P &= P_p - KHP_p &\text{Next State Covariance}
+				\end{align*}
 			\end{block}
 		\end{column}
-		\begin{column}{0.02\linewidth}
-		\end{column}
-		\begin{column}{0.38\linewidth}
-			\begin{block}{\large Data Processing}
-				
+		\begin{column}{0.48\linewidth}
+			\begin{block}{\large Processing Telemetry}
+				\begin{itemize}
+					\item We use quaternions turn angular acceleration into absolute angle data.
+					\item Then we re-orient the acceleration using the absolute angle data.
+					\item We process the acceleration using a Kalman filter to smooth noise and calculate the drone's displacement.
+				\end{itemize}
+			\end{block}
+			\begin{block}{\large Filter Variables}
+				$\vec{z}$ Measurement\\
+				$R$ Measurement Covariance\\
+				$\vec{x}, \vec{x_p}$ State (and estimate)\\
+				$P, P_p$ State Covariance (and estimate)\\
+				$A$ State Transition Matrix\\
+				$H$ State to Measurement Conversion\\
+				$Q$ Noise Covariance\\
+				$K$ Kalman Gain
 			\end{block}
 		\end{column}
 	\end{columns}
@@ -97,5 +112,6 @@
 	\begin{block}{\large Bibliography}
 		\printbibliography
 	\end{block}
+	\vfill
 \end{frame}
 \end{document}
